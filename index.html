@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natal Dosen & Tendik ITERA 2026 · Layar</title>
+<link rel="icon" href="assets/logo-natal-mark.png">
+<link rel="stylesheet" href="assets/css/deck.css">
+<link rel="stylesheet" href="assets/css/motifs.css">
+<style>
+  html,body{height:100%;margin:0;background:#000;overflow:hidden;cursor:none}
+  body.cursor{cursor:default}
+  #host{position:fixed;inset:0}
+  #hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;padding:12px 22px;border-radius:12px;
+    background:rgba(20,16,10,.88);color:#f3dc93;font:500 14px/1.5 Montserrat,system-ui,sans-serif;border:1px solid rgba(212,182,96,.35);
+    transition:opacity .6s;pointer-events:none}
+  #hint.hide{opacity:0}
+  kbd{font:600 12px Montserrat,sans-serif;padding:2px 7px;border-radius:5px;background:#3a2f1a;color:#fff}
+</style>
+</head>
+<body>
+<div id="host"></div>
+<div id="hint"><kbd>F</kbd> layar penuh · <kbd>P</kbd> presenter view · <kbd>→</kbd>/<kbd>←</kbd> pindah slide · <kbd>B</kbd> layar hitam · <kbd>L</kbd> logo</div>
+<script src="content.js"></script>
+<script src="assets/js/motifs.js"></script>
+<script src="assets/js/deck.js"></script>
+<script>
+  Deck.mountAudience(document.getElementById("host"));
+  const hint = document.getElementById("hint");
+  setTimeout(() => hint.classList.add("hide"), 6000);
+  let mt;
+  addEventListener("mousemove", () => { document.body.classList.add("cursor"); clearTimeout(mt); mt = setTimeout(() => document.body.classList.remove("cursor"), 1800); });
+</script>
+</body>
+</html>

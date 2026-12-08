@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presenter View · Natal Dosen & Tendik ITERA 2026</title>
+<link rel="icon" href="assets/logo-natal-mark.png">
+<link rel="stylesheet" href="assets/css/deck.css">
+<link rel="stylesheet" href="assets/css/motifs.css">
+<link rel="stylesheet" href="assets/css/presenter.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="assets/logo-natal-mark.png" alt=""><div><b>Presenter View</b><span>Natal Dosen & Tendik ITERA 2026</span></div></div>
+  <div class="clock"><span class="lbl">Jam</span><b id="clock">--.--</b></div>
+  <div class="watch"><span class="lbl">Durasi acara</span><b id="watch">00:00:00</b>
+    <div class="btns"><button id="wStart" title="Mulai / jeda">Mulai</button><button id="wReset" title="Reset">Reset</button></div></div>
+  <div class="actions">
+    <button id="openScreen" class="primary" title="Buka jendela layar proyektor">Buka Layar Proyektor</button>
+    <button id="bAuto" title="Putar otomatis slide pra-acara">Putar Pra-acara <span id="autoState">ON</span></button>
+    <button id="bStart" class="start" title="Masuk ke slide pertama rundown">Mulai Ibadah ▶</button>
+    <button id="bBlack" title="Layar hitam (tombol B)">Hitam <kbd>B</kbd></button>
+    <button id="bLogo" title="Tombol L">Logo <kbd>L</kbd></button>
+    <button id="bFull" title="Layar penuh (tombol F)">Penuh <kbd>F</kbd></button>
+  </div>
+</header>
+
+<main>
+  <section class="col-now">
+    <div class="cap"><span class="tag live">SEKARANG TAMPIL</span><span id="nowName"></span><span id="nowNo" class="no"></span></div>
+    <div class="pv" id="pvNow"></div>
+    <div class="ctrl">
+      <button id="prev" class="nav">‹ Sebelumnya</button>
+      <div id="buffer" class="buffer"></div>
+      <button id="next" class="nav go">Lanjut ›</button>
+    </div>
+    <div class="notes">
+      <div class="seg">
+        <div><span class="lbl" id="segSesi"></span><h2 id="segTitle"></h2><p id="segWho"></p></div>
+        <div class="segtime"><b id="segWindow"></b><span id="segStatus"></span><span id="segSched" class="idle"></span></div>
+      </div>
+      <div class="bar"><i id="segBar"></i></div>
+      <p id="segNotes" class="txt"></p>
+      <div id="lyricBox" class="lyrics"></div>
+    </div>
+  </section>
+
+  <section class="col-side">
+    <div class="cap"><span class="tag">BERIKUTNYA</span><span id="nextName"></span></div>
+    <div class="pv small" id="pvNext"></div>
+    <div class="list-head"><span class="lbl">Rundown & daftar slide</span><span class="hint">klik untuk lompat</span></div>
+    <ol id="list" class="list"></ol>
+  </section>
+</main>
+
+<footer class="keys">
+  <span><kbd>→</kbd><kbd>Spasi</kbd><kbd>PgDn</kbd> lanjut</span>
+  <span><kbd>←</kbd><kbd>PgUp</kbd> kembali</span>
+  <span><kbd>angka</kbd>+<kbd>Enter</kbd> lompat ke slide</span>
+  <span><kbd>B</kbd> hitam</span><span><kbd>L</kbd> logo</span>
+  <span>Clicker presentasi (PgUp/PgDn) langsung bisa dipakai</span>
+</footer>
+
+<script src="content.js"></script>
+<script src="assets/js/motifs.js"></script>
+<script src="assets/js/deck.js"></script>
+<script src="assets/js/presenter.js"></script>
+</body>
+</html>

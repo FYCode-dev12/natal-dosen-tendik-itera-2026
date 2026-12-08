@@ -1,0 +1,81 @@
+html,body{height:100%}
+body{margin:0;background:#120f0a;color:#efe6cf;font:500 14px/1.45 "Montserrat",system-ui,sans-serif;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+button{font:600 13px/1 "Montserrat",system-ui,sans-serif;color:#efe6cf;background:#2a2216;border:1px solid #4a3c22;border-radius:10px;padding:10px 14px;cursor:pointer;transition:background .2s,border-color .2s,transform .1s}
+button:hover{background:#3a2f1c;border-color:#7a6230}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid #f3dc93;outline-offset:2px}
+button.primary{background:#d4b660;color:#1a1408;border-color:#d4b660}
+button.primary:hover{background:#e6ca75}
+button.start{background:#1f5a45;border-color:#2f7a5f;color:#fff}
+button.start:hover{background:#2a6e56}
+#autoState{display:inline-block;margin-left:4px;padding:2px 6px;border-radius:5px;background:#1f5a45;color:#bff0d2;font-size:11px}
+#autoState.off{background:#3a2f1a;color:#a8977a}
+button.on{background:#d7262b;border-color:#d7262b;color:#fff}
+kbd{font:600 11px "Montserrat",sans-serif;padding:2px 6px;border-radius:5px;background:#3a2f1a;color:#f3dc93;border:1px solid #5a4a28;margin:0 2px}
+.lbl{display:block;font:600 10.5px/1 "Montserrat",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a8977a;margin-bottom:6px}
+
+.top{display:flex;align-items:center;gap:22px;padding:12px 20px;border-bottom:1px solid #2c2416;background:#17130c}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand span{white-space:nowrap}
+.brand img{height:40px}
+.brand b{display:block;font:700 16px/1.2 "Playfair Display",serif;color:#f3dc93}
+.brand span{font-size:12px;color:#a8977a}
+.clock b,.watch b{font:700 30px/1 "Montserrat",sans-serif;font-variant-numeric:tabular-nums;color:#fff}
+.watch{display:flex;flex-direction:column}
+.watch .btns{display:flex;gap:6px;margin-top:6px}
+.watch .btns button{padding:5px 10px;font-size:11px}
+.actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.actions button{padding:9px 11px;font-size:12.5px}
+
+main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:18px;padding:16px 20px;min-height:0}
+section{display:flex;flex-direction:column;min-height:0}
+.cap{display:flex;align-items:center;gap:12px;margin-bottom:8px;font-weight:600;color:#fff;min-height:24px}
+.cap .no{margin-left:auto;color:#a8977a;font-variant-numeric:tabular-nums}
+.tag{font:700 10.5px/1 "Montserrat",sans-serif;letter-spacing:.16em;padding:6px 9px;border-radius:6px;background:#2a2216;color:#d4b660}
+.tag.live{background:#d7262b;color:#fff}
+.pv{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #3a2f1a,0 12px 40px rgba(0,0,0,.5);flex:none}
+.col-now .pv{width:min(100%,calc(46vh * 16 / 9))}
+.pv.small{opacity:.92}
+
+.ctrl{display:flex;align-items:center;gap:10px;margin:12px 0}
+.nav{padding:14px 22px;font-size:15px}
+.nav.go{flex:1;background:#d4b660;color:#1a1408;border-color:#d4b660;font-size:17px}
+.nav.go:hover{background:#e6ca75}
+.buffer{min-width:80px;text-align:center;font:700 22px/1 "Montserrat",sans-serif;color:#f3dc93}
+
+.notes{flex:1;min-height:0;overflow:auto;background:#1a150d;border:1px solid #2c2416;border-radius:12px;padding:16px 18px}
+.seg{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.seg h2{font:700 22px/1.2 "Playfair Display",serif;color:#fff;margin:0}
+.seg p{margin:4px 0 0;color:#c9bc9b}
+.segtime{text-align:right;flex:none}
+.segtime b{display:block;font:700 18px/1.2 "Montserrat",sans-serif;font-variant-numeric:tabular-nums}
+.segtime span{display:block;width:fit-content;margin-left:auto;margin-top:6px;font-weight:700;padding:4px 9px;border-radius:6px;background:#22402f;color:#9fe0b4;font-variant-numeric:tabular-nums}
+.segtime span.late{background:#4a1416;color:#ff9a9d}
+.segtime span.idle{background:#2a2216;color:#c9bc9b}
+.bar{height:6px;border-radius:3px;background:#2c2416;margin:12px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9e7f2f,#f3dc93);transition:width 1s linear}
+.bar i.late{background:#d7262b}
+.txt{margin:0;color:#e8dcc0;font-size:15px}
+.lyrics{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lyrics:empty{display:none}
+.lyrics div{background:#120f0a;border-radius:10px;padding:12px 14px;border:1px solid #2c2416}
+.lyrics div p{margin:0;font-size:16px;line-height:1.5;color:#fff}
+.lyrics div.nx p{color:#a8977a}
+.warn{color:#ffb4a0;font-weight:600}
+a{color:#f3dc93}
+
+.list-head{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px}
+.list-head .hint{font-size:11px;color:#7d6f55}
+.list{list-style:none;margin:0;padding:0;overflow:auto;flex:1;min-height:0;border:1px solid #2c2416;border-radius:12px;background:#1a150d}
+.list .grp{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:#221b10;border-bottom:1px solid #2c2416;font-weight:700;color:#f3dc93;font-size:12.5px;cursor:pointer}
+.list .grp span{color:#a8977a;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.list .grp.cur{background:#3a2c12}
+.list .it{display:flex;gap:10px;padding:7px 12px 7px 16px;cursor:pointer;border-bottom:1px solid #211a10;font-size:13px;color:#d8ccb0}
+.list .it:hover{background:#261f13}
+.list .it b{color:#7d6f55;font-variant-numeric:tabular-nums;min-width:26px}
+.list .it.cur{background:#d4b660;color:#1a1408}
+.list .it.cur b,.list .it.cur.empty{color:#1a1408}
+.list .it.empty{color:#ffb4a0}
+
+.keys{display:flex;gap:18px;flex-wrap:wrap;padding:9px 20px;border-top:1px solid #2c2416;background:#17130c;color:#a8977a;font-size:12px}
+@media (max-width:1100px){main{grid-template-columns:1fr}.col-side .pv{display:none}}

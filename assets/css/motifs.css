@@ -1,0 +1,131 @@
+/* ========= motif latar slide lirik ========= */
+.motif{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.4s ease .2s}
+.slide.on .motif{opacity:1}
+.motif > *{position:absolute}
+.motif svg{overflow:visible}
+.t-lirik .lines{position:relative;z-index:2}
+.t-lirik .label,.t-lirik .foot{z-index:2}
+/* teks tetap terbaca: lapisan gelap lembut di belakang lirik */
+.t-lirik:before{content:"";position:absolute;left:8%;right:8%;top:22%;bottom:22%;z-index:1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(8,6,3,.55),rgba(8,6,3,0));}
+
+/* --- umum --- */
+.m-glow{width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,236,170,.45),rgba(243,210,120,.12) 40%,transparent 70%);animation:mPulse 5s ease-in-out infinite}
+@keyframes mPulse{50%{transform:scale(1.12);opacity:.75}}
+.m-sunrays{width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;opacity:.7;
+  background:repeating-conic-gradient(from 0deg,rgba(255,235,170,.16) 0deg 4deg,transparent 4deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 62%);mask:radial-gradient(circle,#000 8%,transparent 62%);
+  animation:mSpin 60s linear infinite}
+.m-sunrays.slow{animation-duration:120s}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+
+/* --- bintang --- */
+.m-star{inset:0;width:100%;height:100%}
+.m-star polygon{fill:#fff4c9;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 22px #ffe39a) drop-shadow(0 0 60px rgba(255,214,120,.8));animation:mTwinkleBig 3.2s ease-in-out infinite}
+.on .m-star polygon{animation:mStarIn 1.6s cubic-bezier(.2,1.4,.4,1) both,mTwinkleBig 3.2s ease-in-out 1.6s infinite}
+@keyframes mStarIn{from{transform:scale(0) rotate(-120deg);opacity:0}}
+@keyframes mTwinkleBig{50%{transform:scale(.86) rotate(8deg);filter:drop-shadow(0 0 34px #fff0c0) drop-shadow(0 0 90px rgba(255,214,120,.9))}}
+.m-beam{left:760px;top:200px;width:400px;height:880px;transform-origin:50% 0;
+  background:linear-gradient(rgba(255,236,170,.32),rgba(255,236,170,.06) 70%,transparent);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
+  animation:mBeam 6s ease-in-out infinite}
+.on .m-beam{animation:mGrow 2s ease-out .6s both,mBeam 6s ease-in-out 2.6s infinite}
+@keyframes mGrow{from{transform:scaleY(0)}}
+@keyframes mBeam{50%{opacity:.6}}
+.m-twinkle{width:var(--sz);height:var(--sz);background:#fff6da;border-radius:50%;box-shadow:0 0 12px #ffe7a6;animation:mTw 2.6s ease-in-out var(--dl) infinite}
+@keyframes mTw{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:.9;transform:scale(1)}}
+
+/* --- surga --- */
+.m-heaven{left:-10%;right:-10%;top:-40%;height:120%;transform-origin:50% 0;
+  background:repeating-conic-gradient(from 160deg at 50% 0,transparent 0deg 3deg,rgba(255,240,190,.14) 3deg 6deg,transparent 6deg 11deg);
+  -webkit-mask:linear-gradient(#000 20%,transparent 85%);mask:linear-gradient(#000 20%,transparent 85%);animation:sway 12s ease-in-out infinite alternate}
+.m-cloud{left:0;width:var(--w);height:calc(var(--w) * .32);border-radius:50%;background:radial-gradient(closest-side,rgba(255,248,230,.16),transparent);filter:blur(10px);
+  animation:mDrift var(--t) linear var(--dl) infinite}
+@keyframes mDrift{from{transform:translateX(-700px)}to{transform:translateX(2100px)}}
+.m-rise{bottom:-20px;width:var(--sz);height:var(--sz);border-radius:50%;background:#fff3c8;box-shadow:0 0 14px #ffe09a;opacity:0;animation:mRise var(--t) linear var(--dl) infinite}
+@keyframes mRise{0%{opacity:0;transform:translateY(0)}15%{opacity:.8}80%{opacity:.5}100%{opacity:0;transform:translateY(-1100px) translateX(40px)}}
+
+/* --- bumi --- */
+.m-globe .g-edge{fill:rgba(212,182,96,.05);stroke:rgba(243,220,147,.55);stroke-width:3}
+.m-globe .g-lat{fill:none;stroke:rgba(243,220,147,.28);stroke-width:2}
+.m-globe .g-mer{fill:none;stroke:rgba(243,220,147,.32);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:mMer 20s linear var(--dl) infinite}
+@keyframes mMer{0%{transform:scaleX(1);opacity:.2}25%{opacity:1}50%{transform:scaleX(0);opacity:1}75%{opacity:1}100%{transform:scaleX(-1);opacity:.2}}
+.m-globe .g-city{fill:#ffe9a8;filter:drop-shadow(0 0 8px #ffd56a);animation:mTw 2.4s ease-in-out var(--dl) infinite;transform-box:fill-box;transform-origin:center}
+.on .m-globe{animation:mGlobeIn 2s cubic-bezier(.2,.9,.3,1) both}
+@keyframes mGlobeIn{from{transform:translateY(260px);opacity:0}}
+.m-orbit{left:960px;top:1140px;width:1400px;height:300px;margin:-150px 0 0 -700px;border-radius:50%;border:2px solid rgba(243,220,147,.18);
+  transform:rotate(-8deg)}
+.m-orbit:after{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#fff1c2;box-shadow:0 0 16px #ffd56a;
+  offset-path:ellipse(700px 150px at 700px 150px);animation:mOrbit 12s linear var(--dl) infinite}
+@keyframes mOrbit{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* --- mahkota --- */
+.m-crown{inset:0;width:100%;height:100%}
+.m-crown .c-line{fill:rgba(212,182,96,.07);stroke:rgba(233,204,120,.5);stroke-width:6;stroke-linejoin:round;stroke-dasharray:3000;stroke-dashoffset:0;filter:drop-shadow(0 0 16px rgba(243,210,120,.45))}
+.on .m-crown .c-line{animation:mDraw 2.4s ease-out .3s both}
+.m-crown .c-band{stroke-dasharray:1800}
+@keyframes mDraw{from{stroke-dashoffset:3000;fill:rgba(212,182,96,0)}}
+.m-crown .c-gem{fill:#fff1c0;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 12px #ffe39a);animation:mTw 2.8s ease-in-out infinite}
+.m-crown .c-gem.red{fill:#ff5a5e;filter:drop-shadow(0 0 12px #ff4b4f)}
+.on .m-crown .c-gem{animation:aPop .7s cubic-bezier(.3,1.6,.5,1) var(--dl) both,mTw 2.8s ease-in-out calc(var(--dl) + .7s) infinite}
+
+/* --- salib & matahari terbit --- */
+.m-sunrise{left:960px;top:1060px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,150,.65),rgba(255,180,80,.22) 35%,transparent 65%)}
+.on .m-sunrise{animation:mSunUp 4s ease-out both,mPulse 6s ease-in-out 4s infinite}
+@keyframes mSunUp{from{transform:translateY(320px);opacity:0}}
+.m-cross{inset:0;width:100%;height:100%}
+.m-cross .x-hill{fill:#0b0805}
+.m-cross .x-wood{fill:#0b0805;stroke:rgba(255,220,150,.55);stroke-width:2}
+.on .m-cross{animation:aUp 1.8s ease-out .4s both}
+
+/* --- gunung & ombak --- */
+.m-mount{left:0;top:0;width:1920px;height:1080px}
+.m-mount .mt1{fill:rgba(158,127,47,.22);transform-origin:50% 100%;animation:mBow 7s ease-in-out infinite}
+.m-mount .mt2{fill:rgba(60,45,18,.75);transform-origin:50% 100%;animation:mBow 7s ease-in-out -1.5s infinite}
+@keyframes mBow{50%{transform:scaleY(.95) skewX(-1.5deg)}}
+.on .m-mount{animation:aUp 2s ease-out both}
+.m-wave{left:0;width:3840px;height:200px}
+.m-wave path{fill:rgba(212,182,96,.18)}
+.m-wave.w0{bottom:70px;animation:mWave 9s linear infinite}
+.m-wave.w1{bottom:30px;animation:mWave 7s linear infinite reverse}.m-wave.w1 path{fill:rgba(158,127,47,.32)}
+.m-wave.w2{bottom:-20px;animation:mWave 5.5s linear infinite}.m-wave.w2 path{fill:rgba(30,22,10,.92)}
+@keyframes mWave{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(-960px) translateY(-14px)}100%{transform:translateX(-1920px) translateY(0)}}
+
+/* --- sorak --- */
+.m-burst{width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid rgba(255,225,150,.7);opacity:0;animation:mBurst 3.3s ease-out var(--dl) infinite}
+@keyframes mBurst{0%{transform:scale(.2);opacity:.9}100%{transform:scale(28);opacity:0;border-width:1px}}
+.m-confetti{top:-40px;width:14px;height:26px;border-radius:3px;opacity:0;animation:mConf var(--t) linear var(--dl) infinite}
+.m-confetti.c0{background:#d4b660}.m-confetti.c1{background:#f3dc93}.m-confetti.c2{background:#d7262b}.m-confetti.c3{background:#fff8e6;width:10px;height:10px;border-radius:50%}
+@keyframes mConf{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.85}85%{opacity:.7}100%{opacity:0;transform:translate(var(--x),1180px) rotate(var(--r))}}
+
+/* --- turun ke bumi --- */
+.m-descend{left:880px;top:0;width:160px;height:1000px;transform-origin:50% 0;
+  background:linear-gradient(rgba(255,244,205,.05),rgba(255,236,170,.4) 60%,rgba(255,236,170,.6));filter:blur(14px);border-radius:80px}
+.on .m-descend{animation:mGrow 2.6s cubic-bezier(.4,0,.2,1) .3s both,mBeam 5s ease-in-out 3s infinite}
+.m-horizon{left:0;right:0;top:1000px;height:3px;background:linear-gradient(90deg,transparent,rgba(255,232,160,.8),transparent);box-shadow:0 0 30px rgba(255,220,140,.7)}
+.on .m-horizon{animation:aLine 1.8s ease-out 2.4s both}
+.m-fall{top:-30px;width:8px;height:8px;border-radius:50%;background:#fff3c8;box-shadow:0 0 12px #ffe09a;opacity:0;animation:mFall var(--t) ease-in var(--dl) infinite}
+@keyframes mFall{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(1030px)}}
+
+/* --- menara / perisai --- */
+.m-shield{inset:0;width:100%;height:100%}
+.m-shield path{fill:rgba(212,182,96,.06);stroke:rgba(243,220,147,.45);stroke-width:5;stroke-linejoin:round;stroke-dasharray:2200;filter:drop-shadow(0 0 18px rgba(243,210,120,.45))}
+.m-shield path.inner{stroke-width:2;stroke:rgba(243,220,147,.25);fill:none}
+.on .m-shield path{animation:mDraw2 2.6s ease-out both}
+@keyframes mDraw2{from{stroke-dashoffset:2200}}
+.m-ripple{left:960px;top:540px;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;border:2px solid rgba(243,220,147,.4);opacity:0;animation:mRipple 4.2s ease-out var(--dl) infinite}
+@keyframes mRipple{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.3);opacity:0}}
+
+/* --- hati --- */
+.m-heart{inset:0;width:100%;height:100%}
+.m-heart path{fill:rgba(215,38,43,.10);stroke:rgba(255,140,140,.45);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:mBeat 1.6s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(215,38,43,.45))}
+@keyframes mBeat{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(.98)}45%{transform:scale(1.04)}}
+.m-mini-heart{bottom:-60px;width:var(--sz);height:var(--sz);opacity:0;animation:mRise var(--t) linear var(--dl) infinite}
+.m-mini-heart path{fill:rgba(255,120,120,.6)}
+
+/* pratinjau presenter: tampilkan keadaan diam */
+.nofx .motif *{animation:none!important}
+.nofx .motif{opacity:1;transition:none}
+.nofx .m-confetti,.nofx .m-rise,.nofx .m-fall,.nofx .m-burst,.nofx .m-ripple,.nofx .m-mini-heart{display:none}
+@media (prefers-reduced-motion:reduce){.motif *{animation:none!important}}
