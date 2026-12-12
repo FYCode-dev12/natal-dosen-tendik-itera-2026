@@ -75,6 +75,25 @@
     push({ type: "ayat", seg: -1, loop: true, dur: 13, name: "Ayat tema · " + A.ayat.ref, fx: "holy", tone: "rays", notes: "Ayat tema: " + A.ayat.ref });
     if ((PA.info || []).length) push({ type: "info", seg: -1, loop: true, dur: 11, name: "Info sebelum ibadah", fx: "dust", notes: "Pengumuman singkat sebelum ibadah." });
 
+    const pushSongs = (it, base, time, eyebrow) => {
+      const songs = (it.lagu || []).map(id => Object.assign({ id }, A.lagu[id]));
+      push(Object.assign({}, base, { type: "song", name: "Judul lagu · " + songs.map(s => s.judul).join(" / "), fx: "dust", tone: "wine",
+        d: { songs, time, eyebrow } }));
+      songs.forEach(song => {
+        const parts = parseLyrics(song.lirik);
+        if (!parts.length) {
+          push(Object.assign({}, base, { type: "lirik", name: "Lirik · " + song.judul + " (BELUM DIISI)", fx: "calm", tone: "calm", empty: true,
+            notes: "⚠ Lirik \"" + song.judul + "\" belum diisi di content.js.", d: { song, part: { label: "", lines: [] }, k: 0, n: 1 } }));
+          return;
+        }
+        parts.forEach((part, k) => push(Object.assign({}, base, {
+          type: "lirik", fx: "calm", tone: "calm", lyric: part.lines,
+          motif: window.MOTIF ? window.MOTIF.pick(part.lines, part.label) : "",
+          name: `Lirik · ${song.judul}${part.label ? " · " + part.label.replace(/#[a-z-]+/gi, "").trim() : ""} (${k + 1}/${parts.length})`,
+          notes: it.ket, d: { song, part, k, n: parts.length } })));
+      });
+    };
+
     A.rundown.forEach((it, r) => {
       const base = { seg: r, notes: it.ket };
       const time = SHOW.jam ? `${jam(it.mulai)} – ${jam(it.selesai)}` : "";
@@ -93,26 +112,12 @@
             push(Object.assign({}, base, { type: "sec", name: "Doa Berkat", fx: "holy", tone: "holy",
               d: { eyebrow: it.sesi, time, big: "Doa Berkat", sub: "Terimalah berkat Tuhan", whoLabel: "Pembawa Firman", who: P.firman } }));
           }
-          const songs = (it.lagu || []).map(id => Object.assign({ id }, A.lagu[id]));
-          push(Object.assign({}, base, { type: "song", name: "Judul lagu · " + songs.map(s => s.judul).join(" / "), fx: "dust", tone: "wine",
-            d: { songs, time, eyebrow: it.jenis === "doa" ? "Doksologi" : it.kegiatan } }));
-          songs.forEach(song => {
-            const parts = parseLyrics(song.lirik);
-            if (!parts.length) {
-              push(Object.assign({}, base, { type: "lirik", name: "Lirik · " + song.judul + " (BELUM DIISI)", fx: "calm", tone: "calm", empty: true,
-                notes: "⚠ Lirik \"" + song.judul + "\" belum diisi di content.js.", d: { song, part: { label: "", lines: [] }, k: 0, n: 1 } }));
-              return;
-            }
-            parts.forEach((part, k) => push(Object.assign({}, base, {
-              type: "lirik", fx: "calm", tone: "calm", lyric: part.lines,
-              motif: window.MOTIF ? window.MOTIF.pick(part.lines, part.label) : "",
-              name: `Lirik · ${song.judul}${part.label ? " · " + part.label.replace(/#[a-z-]+/gi, "").trim() : ""} (${k + 1}/${parts.length})`,
-              notes: it.ket, d: { song, part, k, n: parts.length } })));
-          });
+          pushSongs(it, base, time, it.jenis === "doa" ? "Doksologi" : it.kegiatan);
           break;
         }
         case "lilin":
           push(Object.assign({}, base, { type: "lilin", name: "Penyalaan Lilin", fx: "ember", tone: "dark", steps: A.jumlahLilin || 5, d: { time } }));
+          if ((it.lagu || []).length) pushSongs(it, base, time, it.kegiatan);
           break;
         case "firman":
           push(Object.assign({}, base, { type: "firman", name: "Firman Tuhan", fx: "holy", tone: "rays", d: { time, who: P.firman } }));

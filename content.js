@@ -88,7 +88,8 @@ window.ACARA = {
 
     { sesi: "Ibadah Natal", mulai: "17:20", selesai: "17:30", jenis: "lilin",
       kegiatan: "Penyalaan Lilin", pengisi: "WL, Tim Praise & Worship",
-      ket: "WL memandu Tim Praise & Worship untuk prosesi penyalaan lilin. Operator: tekan LANJUT sekali untuk tiap lilin yang dinyalakan." },
+      lagu: ["silent-night"],
+      ket: "WL memandu Tim Praise & Worship untuk prosesi penyalaan lilin. Operator: tekan LANJUT sekali untuk tiap lilin yang dinyalakan, lalu lanjut ke lirik Silent Night." },
 
     { sesi: "Ibadah Natal", mulai: "17:30", selesai: "17:35", jenis: "pujian",
       kegiatan: "Pujian", pengisi: "WL, Tim Praise & Worship",
@@ -229,6 +230,50 @@ Dia itu Firman Allah yang turun ke bumi
 Dan jadi sama dengan manusia
 Dia Yesus sobat kami, Dia Yesus Tuhan kami
 Sang Penebus Jurus'lamat dunia`
+    },
+    "silent-night": {
+      judul: "Silent Night",
+      keterangan: "Penyalaan Lilin",
+      video: "",
+      lirik: `[Chorus 1 #bintang]
+Silent night, holy night,
+All is calm, all is bright
+Round yon virgin mother and child.
+
+[Chorus 1 #bintang]
+Holy infant so tender and mild,
+Sleep in heavenly peace.
+Sleep in heavenly peace.
+
+[Chorus 2 #surga]
+Malam kudus sunyi senyap
+Kabar baik menggegap
+Bala surga menyanyikannya
+
+[Chorus 2 #mahkota]
+Kaum gembala menyaksikannya
+Lahir Raja shalom
+Lahir Raja shalom
+
+[Chorus 3 #bintang]
+Malam kudus, sunyi senyap
+BintangMu gemerlap
+Jurus'lamat manusia
+
+[Chorus 3 #turun]
+Ada datang di dunia
+Kristus Anak Daud
+Kristus Anak Daud
+
+[Chorus 4 #hati]
+Anak kecil, Anak kudus
+Tuhanku Penebus
+Tent'ra surga menyanyi merdu
+
+[Chorus 4 #surga]
+Bawa kabar kedatanganMu
+Kristus Anak Daud
+Kristus Anak Daud`
     },
     "nyanyi-bersorak": {
       judul: "Nyanyi dan Bersoraklah",
