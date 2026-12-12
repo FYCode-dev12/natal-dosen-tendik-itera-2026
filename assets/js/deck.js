@@ -175,7 +175,7 @@
         <div class="welcome"><span class="l1">${chars("Selamat", 0.9)}</span><span ${an("blur", 1.5, "l2")}><span class="shine">Datang</span></span></div>
         <div ${an("line", 2.0, "rule")}></div>
         <div ${an("up", 2.2, "greet")}>${esc(PA.sapaan || "Bapak & Ibu sekalian")}</div>
-        <div ${an("up", 2.45, "sub")}>Kristen Protestan · ITERA</div>
+        <div ${an("up", 2.45, "sub")}>Kristen · ITERA</div>
         <div class="facts">${facts.map(([k, t], i) => `<span ${an("up", 2.8 + i * 0.15, "chip")}>${icon(k)}${esc(t)}</span>`).join("")}</div>
         <div ${an("fade", 3.4, "hint")}><span class="dot"></span>Silakan mengambil tempat, ibadah akan segera dimulai</div>
       </div>`;
@@ -308,7 +308,7 @@
       <div ${an("up", 2.4, "ny")}>& Tahun Baru ${Number(A.tahun) + 1}</div>
       <div ${an("line", 2.9, "rule")}></div>
       <div ${an("up", 3.1, "lead", "font-family:var(--serif);font-style:italic")}>“${esc(A.tema)}”</div>
-      <div ${an("up", 3.4, "meta", "margin-top:22px;letter-spacing:.2em;text-transform:uppercase;font-size:24px")}>Kristen Protestan · ${esc(A.instansi)}</div>`,
+      <div ${an("up", 3.4, "meta", "margin-top:22px;letter-spacing:.2em;text-transform:uppercase;font-size:24px")}>Kristen · ${esc(A.instansi)}</div>`,
 
     credits: () => `
       <div class="roll">
