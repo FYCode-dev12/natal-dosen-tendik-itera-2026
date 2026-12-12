@@ -78,7 +78,7 @@
                             <use xlink:href="#g9F5EFFF3B7BF77AB894C2DDB80A4B5F9" x="193.91017322834648" y="0" fill="#1c1a17" fill-rule="nonzero"/>
                             <use xlink:href="#gFD844049E8D4B0941418563B6F9C9903" x="201.76781102362207" y="0" fill="#1c1a17" fill-rule="nonzero"/>
                         </g>
-                        <g class="typst-text" transform="matrix(1 0 0 -1 112.15468346456694 244.23100034234855)">
+                        <g class="typst-text" transform="matrix(1 0 0 -1 146.80041 244.23100034234855)">
                             <use xlink:href="#gCA6FE79A2E0A8FFE75B3390EE994DE9B" x="0" y="0" fill="#1c1a17" fill-rule="nonzero"/>
                             <use xlink:href="#g9A04C35E91E8A2170790A8FE871734A1" x="7.550475590551181" y="0" fill="#1c1a17" fill-rule="nonzero"/>
                             <use xlink:href="#g55C7081B1D0D136D95A0C417C471EECB" x="15.21116220472441" y="0" fill="#1c1a17" fill-rule="nonzero"/>
@@ -86,15 +86,6 @@
                             <use xlink:href="#g26614552012C56E8ED463670FF756598" x="25.58222362204724" y="0" fill="#1c1a17" fill-rule="nonzero"/>
                             <use xlink:href="#gAAB7BF0F3DD7E39B9E295A6FF7DC7A6C" x="31.874456692913384" y="0" fill="#1c1a17" fill-rule="nonzero"/>
                             <use xlink:href="#gA9F4966ECCD64B3B753AA6D3DA31ED26" x="39.0391937007874" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#g12133D12F7CA70063A27DD95B9D85F80" x="50.953209448818896" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#g9A04C35E91E8A2170790A8FE871734A1" x="58.476132283464565" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#g49712D647F6B96E9F1EBA6AF39520D7B" x="66.1368188976378" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#g26614552012C56E8ED463670FF756598" x="74.77103622047244" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#gAAB7BF0F3DD7E39B9E295A6FF7DC7A6C" x="81.06326929133859" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#gD9ABEA71421989A262432F5F5626B52" x="88.2280062992126" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#g26614552012C56E8ED463670FF756598" x="94.80495118110235" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#gD953E92213F247FDCEF5DA205201A258" x="100.77573543307086" y="0" fill="#1c1a17" fill-rule="nonzero"/>
-                            <use xlink:href="#gA9F4966ECCD64B3B753AA6D3DA31ED26" x="108.38131653543307" y="0" fill="#1c1a17" fill-rule="nonzero"/>
                         </g>
                         <g class="typst-text" transform="matrix(1 0 0 -1 68.06211023622048 255.45619719274228)">
                             <use xlink:href="#g2E5D17001A09671F983B8F74B05936B8" x="0" y="0" fill="#9c7f2c" fill-rule="nonzero"/>
